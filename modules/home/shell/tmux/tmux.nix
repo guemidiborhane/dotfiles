@@ -69,7 +69,7 @@
                   end
 
                   switch $arg
-                    case -w -h -x -y -S -t -d
+                    case -w -h -x -y -S -t -d -X -Y
                       set skip_next true
                     case '-*'
                       continue
@@ -80,7 +80,7 @@
 
                 $filtered_args
               else
-                tmux popup -d '#{pane_current_path}' -E $argv
+                tmux new-pane -A -c '#{pane_current_path}' $argv
               end
             '';
           };

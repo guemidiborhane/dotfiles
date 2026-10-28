@@ -38,6 +38,6 @@ _: {
         };
       };
     };
-    programs.fish.shellAliases.gg = "tmux_popup -w 90% -h 90% lazygit";
+    programs.fish.shellAliases.gg = "tmux_popup -x 90% -y 90% -X 5% -Y 5%  lazygit";
   };
 }
