@@ -13,7 +13,6 @@ in
     modules.nixos.desktop-hyprland =
       { inputs, pkgs, ... }:
       {
-        imports = [ inputs.hyprland.nixosModules.default ];
         programs.hyprland = {
           enable = true;
           package = package pkgs;
@@ -34,8 +33,6 @@ in
       in
       {
         imports = with self.modules.homeManager; [
-          inputs.hyprland.homeManagerModules.default
-
           theming
           noctalia
 
