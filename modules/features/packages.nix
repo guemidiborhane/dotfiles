@@ -1,8 +1,4 @@
 _: {
-  flake.unfreePackages = [
-    "cuda_nvml_dev" # we need this.
-  ];
-
   flake.modules.nixos.extra-packages =
     ctx@{ pkgs, config, ... }:
     {
@@ -16,7 +12,7 @@ _: {
           lm_sensors
           config.boot.kernelPackages.cpupower
           trashy
-          nvtopPackages.${ctx.hardware.gpu} # because of this.
+          nvtop
           wol
           statix
           nix-index
