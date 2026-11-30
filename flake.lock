@@ -1266,7 +1266,9 @@
     },
     "vicinae": {
       "inputs": {
-        "nixpkgs": "nixpkgs_6",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "numen": "numen",
         "soulver-cpp": "soulver-cpp",
         "systems": "systems_4"
@@ -1292,7 +1294,9 @@
           "nixpkgs"
         ],
         "systems": "systems_5",
-        "vicinae": "vicinae_2"
+        "vicinae": [
+          "vicinae"
+        ]
       },
       "locked": {
         "lastModified": 1795217763,
