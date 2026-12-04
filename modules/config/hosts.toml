@@ -100,6 +100,9 @@ type = "vm"
 vcpu = 4
 ram = 8
 
+[sandbox.features]
+omniroute = true
+
 [sandbox.users.borhane]
 modules = []
 features.ai.opencode = true

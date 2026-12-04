@@ -15,6 +15,7 @@ openssh = true
 ollama = false
 colibri = false
 logitech = "openlogi"
+omniroute = false
 
 [kernel]
 opti = "x86_64-v3"
