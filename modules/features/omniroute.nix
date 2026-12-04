@@ -9,7 +9,10 @@ _: {
     in
     {
       dex.persist.directories = [ ".omniroute" ];
-      home.packages = [ omniroute ];
+      home.packages = [
+        omniroute
+        pkgs.codegraph
+      ];
       systemd.user.services.omniroute = {
         Unit = {
           Description = "Open Source AI Router";
