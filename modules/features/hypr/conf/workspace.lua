@@ -54,6 +54,16 @@ local function smart_focus(workspace, close_all)
   end
 end
 
+hl.on("workspace.created", function(ws)
+  if not ws.is_empty then return end
+  local workspace_name = ws.name:gsub(special_prefix, "")
+  local workspace = workspaces[workspace_name]
+
+  if workspace.on_created_empty then
+    hl.exec_cmd(d.cmd(workspace.on_created_empty), { workspace = workspace_name .. "silent" })
+  end
+end)
+
 local function workspace_rules(name, mod, i)
   local workspace = string.gsub(tostring(name), special_prefix, "")
   local opts = workspaces[tonumber(workspace) or workspace]
@@ -66,13 +76,6 @@ local function workspace_rules(name, mod, i)
   bind(key, { mod, Control }, hl.dsp.window.move({ workspace = name, follow = false }))
 
   if not opts then return end
-
-  if opts.on_created_empty then
-    hl.workspace_rule({
-      workspace = tostring(name),
-      on_created_empty = d.cmd(opts.on_created_empty),
-    })
-  end
 
   if opts.clients then
     for _, match in ipairs(opts.clients) do
