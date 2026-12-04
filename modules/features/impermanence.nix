@@ -4,17 +4,51 @@ let
 
   persistentPath = "/persistent";
 
+  persistEntry =
+    key:
+    types.either types.str (
+      types.submodule {
+        freeformType = types.attrsOf types.anything;
+        options.${key} = mkOption {
+          type = types.str;
+          description = "Path to persist.";
+        };
+      }
+    );
+
   persistEntries = {
     directories = mkOption {
-      type = types.listOf types.str;
+      type = types.listOf (persistEntry "directory");
       default = [ ];
-      description = "Directories to persist across boots.";
+      example = [
+        "/var/lib/foo"
+        {
+          directory = "/var/lib/private";
+          mode = "0700";
+        }
+      ];
+      description = ''
+        Directories to persist across boots. Either a path string or an
+        impermanence directory attrset (`directory`, `mode`, `user`, `group`, ...).
+      '';
     };
 
     files = mkOption {
-      type = types.listOf types.str;
+      type = types.listOf (persistEntry "file");
       default = [ ];
-      description = "Files to persist across boots.";
+      example = [
+        "/etc/foo.conf"
+        {
+          file = "/etc/ssh/ssh_host_ed25519_key";
+          parentDirectory = {
+            mode = "0755";
+          };
+        }
+      ];
+      description = ''
+        Files to persist across boots. Either a path string or an
+        impermanence file attrset (`file`, `parentDirectory`, ...).
+      '';
     };
   };
 
