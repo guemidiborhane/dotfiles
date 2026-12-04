@@ -2,7 +2,8 @@
   flake.modules.homeManager.opencode =
     { user, ... }:
     {
-      imports = [ self.modules.homeManager.omniroute ];
+      imports = [ self.modules.homeManager.agent-companions ];
+
       dex.persist.directories = [
         ".config/opencode"
         ".local/share/opencode"
