@@ -86,6 +86,7 @@ let
     (microVMGuard "impermanence")
     (featureGuard "ollama")
     (featureGuard "colibri")
+    (featureGuard "omniroute")
   ];
 
   homeDefaults = [
