@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 set -euo pipefail
 
 # Find first available battery
@@ -15,15 +15,7 @@ LAST_STATE=""
 hyprland_config() {
 	value=$1
 
-	hyprctl eval """
-    hl.config({
-      decoration = {
-        blur = { enabled = $value },
-        shadow = { enabled = $value}
-      },
-      animations = { enabled = $value }
-    })
-  """ || true
+	hyprctl eval "hl.config({ decoration = { blur = { enabled = $value }, shadow = { enabled = $value } }, animations = { enabled = $value } })" || true
 }
 
 apply_profile() {

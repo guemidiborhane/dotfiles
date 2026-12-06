@@ -57,10 +57,10 @@ end
 hl.on("workspace.created", function(ws)
   if not ws.is_empty then return end
   local workspace_name = ws.name:gsub(special_prefix, "")
-  local workspace = workspaces[workspace_name]
+  local workspace = workspaces[tonumber(workspace_name) or workspace_name]
 
-  if workspace.on_created_empty then
-    hl.exec_cmd(d.cmd(workspace.on_created_empty), { workspace = workspace_name .. "silent" })
+  if workspace and workspace.on_created_empty then
+    hl.exec_cmd(d.cmd(workspace.on_created_empty), { workspace = ws.name .. " silent" })
   end
 end)
 

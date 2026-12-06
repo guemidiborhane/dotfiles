@@ -64,10 +64,15 @@ local function import_env_variables()
   hl.exec_cmd("dbus-update-activation-environment --systemd " .. table.concat(envs, " "))
 
   -- tmux
+  local tmux_cmds = {}
   for _, env in ipairs(envs) do
-    local value = os.getenv(env)
-
-    if value and value ~= "" then hl.exec_cmd(string.format("tmux setenv -g %q %q", env, value)) end
+    local value = variables[env] or os.getenv(env)
+    if value and value ~= "" then
+      table.insert(tmux_cmds, string.format("tmux setenv -g %q %q", env, tostring(value)))
+    end
+  end
+  if #tmux_cmds > 0 then
+    hl.exec_cmd(string.format("sh -c %q", "tmux info >/dev/null 2>&1 && { " .. table.concat(tmux_cmds, "; ") .. "; }"))
   end
 end
 
