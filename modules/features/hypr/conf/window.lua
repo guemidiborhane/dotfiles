@@ -127,15 +127,6 @@ local rules = {
     no_initial_focus = true,
     focus_on_activate = false,
   },
-
-  {
-    name = "floating",
-    match = { tag = "floatingw" },
-    float = true,
-    center = true,
-    keep_aspect_ratio = true,
-    size = { "monitor_w * 0.5", "monitor_h * 0.5" },
-  },
 }
 
 function rules:add(rule) table.insert(self, rule) end
@@ -176,13 +167,21 @@ local floating_windows = {
   { class = "org.openlogi.openlogi" },
   { class = "udiskie" },
   { class = "xdg-desktop-portal-gtk" },
-  { class = "thunderbird", initial_title = "Write: %(no subject%)" },
+  { class = "thunderbird", initial_title = "Write: \\(no subject\\)" },
   { class = "terminal.popup" },
 }
 
 for _, match in ipairs(floating_windows) do
   rules:add({ match = match, tag = "+floatingw" })
 end
+
+rules:add({
+  match = { tag = "floatingw" },
+  float = true,
+  center = true,
+  keep_aspect_ratio = true,
+  size = { "monitor_w * 0.5", "monitor_h * 0.5" },
+})
 
 for _, match in ipairs(v.messaging_clients) do
   rules:add({
@@ -214,12 +213,17 @@ hl.on("window.title", function(w)
   end
 end)
 
-hl.on("window.urgent", function(w)
-  if not (w.class == "Bitwarden") then return end
+local function bring_bitwarden(w)
+  if w.class:lower() ~= "bitwarden" then return end
 
   local active = h.get_active_or_special_workspace()
   if not active then return end
 
   hl.dispatch(window.move({ window = w, workspace = active.name }))
+  hl.dispatch(window.center({ window = w }))
+  hl.dispatch(window.alter_zorder({ mode = "top", window = w }))
   hl.dispatch(hl.dsp.focus({ window = w }))
-end)
+end
+
+hl.on("window.urgent", bring_bitwarden)
+hl.on("window.open", bring_bitwarden)

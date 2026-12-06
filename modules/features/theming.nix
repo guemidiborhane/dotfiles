@@ -38,7 +38,14 @@ _: {
 
       dconf = {
         enable = true;
-        settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+        settings."org/gnome/desktop/interface" = {
+          color-scheme = "prefer-dark";
+          accent-color = "purple";
+          gtk-theme = "Dracula";
+          icon-theme = "kora";
+          font-name = "Cantarell 11";
+          monospace-font-name = "MonaspiceAr Nerd Font Propo 11";
+        };
       };
 
       xdg = {

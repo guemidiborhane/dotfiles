@@ -10,17 +10,6 @@ local purple = "rgb(BD93F9)"
 local cyan = "rgb(8BE9FD)"
 local pink = "rgb(FF79C6)"
 
-local function gset(property, value)
-  hl.exec_cmd(string.format("gsettings set org.gnome.desktop.interface %q %q", property, value))
-end
-
-gset("gtk-theme", "Dracula")
-gset("icon-theme", "kora")
-gset("font-name", "Cantarell 11")
-gset("monospace-font-name", "MonaspiceAr Nerd Font Propo 11")
-gset("color-scheme", "prefer-dark")
-gset("accent-color", "purple")
-
 local cursor = {
   theme = "Banana",
   size = "40",
@@ -29,8 +18,6 @@ local cursor = {
 hl.env("XCURSOR_THEME", cursor.theme)
 hl.env("XCURSOR_SIZE", cursor.size)
 hl.env("HYPRCURSOR_SIZE", cursor.size)
-gset("cursor-theme", cursor.theme)
-gset("cursor-size", cursor.size)
 hl.config({ cursor = { sync_gsettings_theme = true } })
 
 local gaps = 5
