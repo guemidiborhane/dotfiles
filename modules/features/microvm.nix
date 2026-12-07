@@ -118,13 +118,13 @@
       # `networking.extraHosts` below, not by a fixed address.
       vmNames = lib.naturalSort (builtins.attrNames (builtins.removeAttrs cfg reservedKeys));
 
-      iface = "microvm";
-      IPv4Prefix = "192.33.58";
-      IPv4Gateway = "${IPv4Prefix}.1";
+      IPv4Prefix = "10.232";
+      vmIface = index: "uvm-${toString index}";
+      vmGateway = index: "${IPv4Prefix}.${toString index}.1";
       IPv4s = builtins.listToAttrs (
         lib.imap0 (index: name: {
           inherit name;
-          value = "${IPv4Prefix}.${toString (3 + index)}";
+          value = "${IPv4Prefix}.${toString index}.2";
         }) vmNames
       );
 
@@ -153,6 +153,8 @@
           inherit (vm.config) name;
 
           IPv4Addr = IPv4s.${name};
+          iface = vmIface index;
+          gateway = vmGateway index;
 
           # Host-specific overrides for this VM, keyed per-VM under
           # `features.microvm.<vmName>` on the deploying host.
@@ -221,7 +223,7 @@
                     matchConfig.MACAddress = mkMac name;
                     networkConfig = {
                       Address = "${IPv4Addr}/24";
-                      Gateway = IPv4Gateway;
+                      Gateway = gateway;
                     };
                   };
                 };
@@ -256,21 +258,26 @@
 
       microvm.vms = builtins.listToAttrs (lib.imap0 mkVM vmNames);
 
-      systemd.services."microvm-net" =
-        let
-          forEachVM = fn: map fn vmNames;
-        in
-        {
-          description = "Assign gateway IP to the microvm tap";
-          after = forEachVM (name: "microvm-tap-interfaces@${name}.service");
-          before = forEachVM (name: "microvm@${name}.service");
-          partOf = forEachVM (name: "microvm@${name}.service");
-          wantedBy = forEachVM (name: "microvm@${name}.service");
-          serviceConfig.Type = "oneshot";
-          script = ''
-            ${pkgs.iproute2}/bin/ip addr replace ${IPv4Gateway}/24 dev ${iface}
-          '';
-        };
+      systemd.services = builtins.listToAttrs (
+        lib.imap0 (
+          index: name:
+          let
+            iface = vmIface index;
+            gateway = vmGateway index;
+          in
+          lib.nameValuePair "microvm-net-${name}" {
+            description = "Assign gateway IP to the microvm tap (${name})";
+            after = [ "microvm-tap-interfaces@${name}.service" ];
+            before = [ "microvm@${name}.service" ];
+            partOf = [ "microvm@${name}.service" ];
+            wantedBy = [ "microvm@${name}.service" ];
+            serviceConfig.Type = "oneshot";
+            script = ''
+              ${pkgs.iproute2}/bin/ip addr replace ${gateway}/24 dev ${iface}
+            '';
+          }
+        ) vmNames
+      );
 
       networking = {
         extraHosts = lib.concatMapStrings (name: ''
@@ -278,8 +285,10 @@
         '') vmNames;
         nat = {
           enable = true;
-          internalInterfaces = [ iface ];
-          externalInterface = cfg.externalInterface or "wlp2s0";
+          internalInterfaces = lib.imap0 (index: _: vmIface index) vmNames;
+        }
+        // lib.optionalAttrs ((cfg.externalInterface or null) != null) {
+          inherit (cfg) externalInterface;
         };
       };
     };
