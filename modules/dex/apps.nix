@@ -34,7 +34,7 @@ let
   ) rawApps;
   appNames = lib.naturalSort (builtins.attrNames apps);
 
-  addr = index: offset: "${subnet}.${toString (index * 2 + offset)}";
+  addr = index: offset: "${subnet}.${toString (index * 2 + 2 + offset)}";
 
   # GPU passthrough, solved once. DRI covers AMD/Intel VAAPI and Vulkan; the
   # driver userspace lives behind /run/opengl-driver on the host and must be
@@ -224,6 +224,7 @@ let
       networking.firewall.extraStopCommands = loopbackDnatStopRules guestAddress (
         resolvePorts spec ctx.features
       );
+      boot.kernel.sysctl."net.ipv4.conf.all.route_localnet" = 1;
 
       # Opt-in LAN exposure: nspawn's --port= already DNATs traffic arriving on
       # a routed interface, but the host INPUT chain drops it unless the port is
@@ -339,8 +340,13 @@ in
         enabled = builtins.filter (
           name: (features.${name}.enable or features.${name} or false) == true
         ) appNames;
-        allPorts = lib.concatMap (name: map (p: p.host) (resolvePorts apps.${name} features)) enabled;
-        dups = lib.subtractLists (lib.unique allPorts) allPorts;
+        allPorts = lib.concatMap (
+          name:
+          lib.concatMap (
+            p: map (proto: "${toString p.host}/${proto}") (protosOf p)
+          ) (resolvePorts apps.${name} features)
+        ) enabled;
+        dups = lib.unique (builtins.filter (p: lib.count (x: x == p) allPorts > 1) allPorts);
       in
       lib.optional (
         dups != [ ]
