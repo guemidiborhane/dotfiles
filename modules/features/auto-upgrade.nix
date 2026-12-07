@@ -1,11 +1,11 @@
 _: {
   flake.modules.nixos.auto-upgrade =
-    { features, ... }:
+    { features, metadata, ... }:
     {
       system.autoUpgrade = {
         enable = true;
         allowReboot = features.autoReboot or false;
-        flake = "github:guemidiborhane/dotfiles";
+        flake = metadata.repository;
         flags = [ "-L" ];
         dates = "daily";
         randomizedDelaySec = "45min";
