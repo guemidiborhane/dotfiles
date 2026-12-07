@@ -158,7 +158,6 @@ in
               configuration = {
                 nixpkgs.overlays = [
                   inputs.nix-cachyos-kernel.overlays.${overlay kernelName}
-                  self.overlays.cachyos-kernels
                 ];
                 boot.kernelPackages = lib.mkForce availableKernels.${kernelName};
               };
@@ -171,7 +170,6 @@ in
         );
         nixpkgs.overlays = [
           inputs.nix-cachyos-kernel.overlays.${overlay kernelName}
-          self.overlays.cachyos-kernels
         ];
       };
   };
