@@ -142,7 +142,7 @@ in
         );
 
       metadata = {
-        repository = "https://github.com/guemidiborhane/nixos-config";
+        repository = "https://github.com/guemidiborhane/dotfiles";
         stateVersion = "25.11";
         flake = "/etc/nixos";
       };
