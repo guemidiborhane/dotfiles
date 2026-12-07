@@ -30,8 +30,7 @@ fi
 
 # Remove from modules/config/hosts.toml
 gum spin --spinner dot --title "Updating $CONFIG_FILE..." -- \
-	bash -c "tomlq -t 'del(.\"$RESOLVED\")' '$CONFIG_FILE' > '$CONFIG_FILE.tmp' && \
-        mv '$CONFIG_FILE.tmp' '$CONFIG_FILE'"
+	tomlq -i -t --arg name "$RESOLVED" 'del(.[$name])' "$CONFIG_FILE"
 
 echo
 gum style \

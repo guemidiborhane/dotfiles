@@ -20,13 +20,14 @@ flake:
 # Show all configured hosts
 list-hosts:
     #!/usr/bin/env bash
-    tomlq -r '. | to_entries[] | {
+    set -euo pipefail
+    tomlq -r 'del(.defaults) | to_entries[] | {
             key: .key,
             hostname: (.value.hostname // ""),
             type: .value.type,
             description: .value.description,
-            cpu: .value.cpu,
-            gpu: .value.gpu
+            cpu: (.value.hardware.cpu // ""),
+            gpu: (.value.hardware.gpu // "")
         } |
         "\(.key)\(if .hostname != "" then " (\(.hostname))" else "" end),\(.type),\(.description),\(.cpu),\(.gpu)"
     ' {{ hosts_config }} | \
@@ -35,7 +36,8 @@ list-hosts:
 # List all configure users
 list-users:
     #!/usr/bin/env bash
-    tomlq -r '. | to_entries[] | {
+    set -euo pipefail
+    tomlq -r 'del(.defaults) | to_entries[] | {
             key: .key,
             name: .value.name,
             email: .value.email,
@@ -115,7 +117,7 @@ install host="" disk="":
     echo "  exit && reboot"
 
 # Partition and format disks
-disko host="" disk="":
+disko host="":
     #!/usr/bin/env bash
     set -euo pipefail
 
@@ -126,7 +128,7 @@ disko host="" disk="":
     fi
 
     RESOLVED=$(just _resolve-host "$HOST")
-    DISK="{{ if disk == '' { `just _get-host-disk \"$RESOLVED\"` } else { disk } }}"
+    DISK=$(just _get-host-disk "$RESOLVED")
 
     gum style --border double --padding "1 2" --border-foreground 196 \
         "⚠ DESTRUCTIVE OPERATION ⚠"
@@ -212,14 +214,15 @@ update flake="" operation="":
 
     update() {
         local INPUTS="${1:-$(get_inputs)}"
-        local ARGS=$(echo $INPUTS | xargs)
+        local -a ARGS
+        read -r -a ARGS <<<"$(echo "$INPUTS" | tr '\n' ' ')"
 
-        if [[ -z "$ARGS" ]]; then
+        if [[ ${#ARGS[@]} -eq 0 ]]; then
             gum style --foreground 196 "✗ No inputs found to update"
             return 1
         fi
 
-        {{ nix }} flake update $ARGS
+        {{ nix }} flake update "${ARGS[@]}"
 
         echo
         gum style --foreground 212 "✓ Flake updated successfully"
@@ -269,7 +272,7 @@ check-builds host="":
     gum style --foreground 212 "Checking build requirements for: $RESOLVED"
     {{ nix }} build .#nixosConfigurations.$RESOLVED.config.system.build.toplevel --dry-run 2>&1 \
         | awk '/will be built:/,/will be fetched/' \
-        | sed '1d;$d' | sed 's#.*/##' | rg -v 'completion'
+        | sed '1d;$d' | sed 's#.*/##' | { rg -v 'completion' || true; }
 
 # Joke's on you
 rebuild-safe:
@@ -308,7 +311,8 @@ rollback-update:
 # Validate toml config files
 validate:
     #!/usr/bin/env bash
-    if fd -e toml | xargs tomlq '.' > /dev/null 2>&1; then
+    set -euo pipefail
+    if fd -0 -e toml -E secrets.toml | xargs -0 tomlq '.' > /dev/null 2>&1; then
         gum style --foreground 212 "✓ All toml files are valid"
     else
         gum style --foreground 196 "✗ At least one toml file has an error (good luck finding which one)"
@@ -344,7 +348,7 @@ build host="":
 
 # Format nix files
 fmt:
-    fd -e nix | xargs {{ nix }} fmt
+    fd -0 -e nix | xargs -0 {{ nix }} fmt
 
 # Validate flake
 check:
@@ -357,7 +361,8 @@ mise:
 # Helper: Pick a host interactively
 _pick-host:
     #!/usr/bin/env bash
-    HOSTS=$(tomlq -r '. | to_entries[] | "\(.key)\(if .value.hostname then " (\(.value.hostname))" else "" end)"' {{ hosts_config }})
+    set -euo pipefail
+    HOSTS=$(tomlq -r 'del(.defaults) | to_entries[] | "\(.key)\(if .value.hostname then " (\(.value.hostname))" else "" end)"' {{ hosts_config }})
     if [ -z "$HOSTS" ]; then
         gum style --foreground 196 "No hosts found in {{ hosts_config }}"
         exit 1
@@ -369,7 +374,8 @@ _pick-host:
 # Helper: Pick a host interactively
 _pick-user:
     #!/usr/bin/env bash
-    USERS=$(tomlq -r '. | to_entries[] | "\(.key) (\(.value.name))"' {{ users_config }})
+    set -euo pipefail
+    USERS=$(tomlq -r 'del(.defaults) | to_entries[] | "\(.key) (\(.value.name))"' {{ users_config }})
     if [ -z "$USERS" ]; then
         gum style --foreground 196 "No users found in {{ users_config }}"
         exit 1
