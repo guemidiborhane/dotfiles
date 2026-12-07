@@ -8,6 +8,9 @@
       { host = 8096; }
       { host = 8920; }
     ];
+    state = {
+      "/var/lib/jellyfin" = "/var/lib/jellyfin";
+    };
     # Media lives on the host disks declared in hardware.mounts; mount each at
     # the same path inside the container (read-only) so jellyfin serves it.
     mounts =
@@ -37,11 +40,11 @@
         openFirewall = true;
 
         hardwareAcceleration = {
-          enable = true;
+          enable = (hardware.gpu or "") != "";
           type = types.${hardware.gpu} or "vaapi";
           device = "/dev/dri/renderD128";
         };
       };
-      environment.systemPackages = (host.extraPkgs or [ ]) ++ [ pkgs.jellyfin-mpv-shim ];
+      environment.systemPackages = host.extraPkgs or [ ];
     };
 }
