@@ -15,9 +15,6 @@ _: {
     in
     {
       imports = [ inputs.disko.nixosModules.disko ];
-      boot.kernelParams = [
-        "resume=${config.boot.resumeDevice}"
-      ];
       disko.devices = {
         disk.main = {
           inherit device;
