@@ -91,7 +91,7 @@ in
             {
               proto = "virtiofs";
               tag = "persistent";
-              source = "/var/lib/microvms/${host.name}/${persistentPath}";
+              source = "/var/lib/microvms/${host.name}/${lib.removePrefix "/" persistentPath}";
               mountPoint = persistentPath;
             }
           ];
@@ -124,10 +124,16 @@ in
         in
         {
           home.persistence."${persistentPath}/users/${user.username}" = {
-            directories = map (directory: {
-              inherit directory;
-              mode = "0700";
-            }) ((lib.unique (cfg.directories or [ ])) ++ [ ".ssh" ]);
+            directories = map (
+              entry:
+              if builtins.isString entry then
+                {
+                  directory = entry;
+                  mode = "0700";
+                }
+              else
+                entry
+            ) ((lib.unique (cfg.directories or [ ])) ++ [ ".ssh" ]);
 
             files = cfg.files or [ ];
           };
