@@ -19,6 +19,7 @@ _: {
         libffi
         openssl
         sqlite
+        zlib
       ];
 
       services.locate = {
