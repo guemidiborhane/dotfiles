@@ -23,6 +23,8 @@ in
       pkgs = self.dex.helpers.mkPkgs system;
     in
     {
-      packages = lib.genAttrs packageNames (name: pkgs.${name});
+      packages = lib.filterAttrs (
+        _: pkg: lib.meta.availableOn pkgs.stdenv.hostPlatform pkg
+      ) (lib.genAttrs packageNames (name: pkgs.${name}));
     };
 }
