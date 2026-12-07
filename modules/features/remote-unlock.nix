@@ -1,8 +1,9 @@
 _: {
-  flake.modules.nixos.remote-unlock = _: {
-    boot = {
-      kernelParams = [ "ip=dhcp" ];
-      initrd = {
+  flake.modules.nixos.remote-unlock =
+    { lib, ... }:
+    {
+      boot.initrd = {
+        systemd.network.enable = lib.mkDefault true;
         availableKernelModules = [ "r8169" ];
         network = {
           enable = true;
@@ -17,5 +18,4 @@ _: {
         };
       };
     };
-  };
 }
