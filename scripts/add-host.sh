@@ -26,7 +26,7 @@ gum style --foreground 212 "Hardware Configuration"
 DISK=$(gum input --placeholder "Disk device (e.g., /dev/sda, /dev/nvme0n1)" --value "/dev/sda")
 RAM=$(gum input --placeholder "RAM in GB" --value "16")
 CPU=$(gum choose --header "CPU vendor:" "intel" "amd")
-GPU=$(gum choose --header "GPU vendor:" "intel" "amd" "nvidia" "hybrid")
+GPU=$(gum choose --header "GPU vendor:" "intel" "amd" "nvidia")
 HARDWARE_MODULE=$(gum input --placeholder "nixos-hardware module (optional, e.g., dell-latitude-7490)")
 echo
 
@@ -125,9 +125,10 @@ $(cat "$output_file.tmp" | sed 's/^/    /');
 EOF
 	rm "$output_file.tmp"
 	nix fmt "$output_file" 2>/dev/null || true
+	git add "$output_file" 2>/dev/null || true
 else
 	gum style --foreground 220 "⚠ Remember to generate hardware config later with:"
-	gum style --foreground 242 "   sudo nixos-generate-config --show-hardware-config --no-filesystems > modules/hosts/$NAME/hardware.nix"
+	gum style --foreground 242 "   wrap nixos-generate-config output in flake.modules.nixos.$NAME-hardware in modules/hosts/$NAME/hardware.nix"
 fi
 
 # Build JSON configuration
@@ -189,9 +190,7 @@ fi
 
 # Update modules/config/hosts.toml
 gum spin --spinner dot --title "Updating $CONFIG_FILE..." -- \
-	bash -c "tomlq -t --arg name '$NAME' --argjson config '$HOST_CONFIG' \
-        '.[\$name] = \$config' '$CONFIG_FILE' > '$CONFIG_FILE.tmp' && \
-        mv '$CONFIG_FILE.tmp' '$CONFIG_FILE'"
+	tomlq -i -t --arg name "$NAME" --argjson config "$HOST_CONFIG" '.[$name] = $config' "$CONFIG_FILE"
 
 echo
 gum style \
