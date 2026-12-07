@@ -59,7 +59,6 @@ auto-upgrade = false
 remote-unlock = true
 netbirdPort = 51281
 silo = true
-ollama = true
 
 [kotoamatsukami.features.liquidctl]
 enable = true

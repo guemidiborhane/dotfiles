@@ -8,6 +8,7 @@
     "cuda_crt"
     "libcublas"
     "cuda_nvrtc"
+    "cuda_nvml_dev"
   ];
 
   flake.dex.apps.ollama = {
