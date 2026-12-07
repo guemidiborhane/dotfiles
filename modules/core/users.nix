@@ -69,7 +69,7 @@ in
             "wheel"
           ]
           ++ (user.extraGroups or [ ]);
-          shell = lib.mkIf (user.shell or null != null) pkgs.unstable.${user.shell};
+          shell = lib.mkIf ((user.shell or null) != null && user.shell != "") pkgs.unstable.${user.shell};
           homeMode = "0700";
           openssh.authorizedKeys.keys = user.authorizedKeys or [ ];
         }
