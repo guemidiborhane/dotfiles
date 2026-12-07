@@ -1,4 +1,18 @@
-_: {
+{ lib, ... }:
+{
+  flake.dex.rules = [
+    (
+      { features, hardware, ... }:
+      let
+        enabled = (features.thinkfan.enable or features.thinkfan or false) == true;
+        fan = hardware.fan or { };
+      in
+      lib.optional (
+        enabled && (!(fan ? band) || !(fan ? speeds))
+      ) "features.thinkfan requires hardware.fan.band and hardware.fan.speeds to be set."
+    )
+  ];
+
   flake.modules.nixos.thinkfan =
     {
       lib,
