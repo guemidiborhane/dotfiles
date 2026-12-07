@@ -48,10 +48,16 @@
     # nodes; the -service body adds the NVIDIA userspace (nvidia-smi) silo's
     # hw_accel=auto needs to verify the backend.
     gpu = true;
-    ports = [
-      { host = 8090; }
-      { host = 8096; }
-    ];
+    ports =
+      features:
+      let
+        cfg = features.silo or { };
+      in
+      [
+        { host = cfg.port or 8090; }
+        { host = cfg.jellyfinPort or 8096; }
+        { host = cfg.audiobookshelfPort or 13378; }
+      ];
     # Silo's app data and its PostgreSQL cluster both survive container
     # rebuilds. postgres keeps its default /var/lib/postgresql dataDir inside the
     # container (a custom dataDir nested under /var/lib/silo fights the service's
@@ -88,7 +94,7 @@
 
       port = cfg.port or 8090;
       jellyfinPort = cfg.jellyfinPort or 8096;
-      audiobookshelfPort = 13378;
+      audiobookshelfPort = cfg.audiobookshelfPort or 13378;
 
       # silo must run as the owner of the media/.nfo files on disk (nspawn maps
       # uids 1:1). Defaults to the uid/gid silo used on bare metal; override per
@@ -215,7 +221,7 @@
           PrivateTmp = true;
           ProtectSystem = "strict";
           ProtectHome = true;
-          ReadWritePaths = [ dataDir ];
+          ReadWritePaths = [ dataDir ] ++ map (m: builtins.elemAt m 1) (hardware.mounts or [ ]);
           ProtectKernelTunables = true;
           ProtectKernelModules = true;
           ProtectControlGroups = true;
