@@ -94,6 +94,15 @@ mounts = [
 # [temp, speed]
 speeds = [[0, 0], [40, 0], [50, 25], [60, 40], [70, 60], [85, 100]]
 
+[kotoamatsukami.features.microvm.sandbox]
+resources.vcpu = 16
+resources.ram = 32
+# [host, guest] share tuples.
+shares = [
+  ["/home/borhane/.config/nixos", "/host/nixos"],
+  ["/home/borhane/Code/share", "/home/borhane/c"],
+]
+
 [sandbox]
 type = "vm"
 
