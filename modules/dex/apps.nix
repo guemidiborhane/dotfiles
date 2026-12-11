@@ -196,7 +196,15 @@ let
       # the host fragment's `networking` would replace the body's `networking`
       # wholesale, silently dropping `networking.nat` (the container's
       # masquerade), which breaks the container's outbound networking.
-      imports = [ (spec.host { inherit guestAddress hostAddress; }) ];
+      imports = [
+        (spec.host { inherit guestAddress hostAddress; })
+        # Needed by the loopback DNAT below. Host-wide and unique-valued, so the
+        # fixed `key` makes the module system import it once across all apps.
+        {
+          key = "dex-apps-route-localnet";
+          boot.kernel.sysctl."net.ipv4.conf.all.route_localnet" = 1;
+        }
+      ];
 
       networking.nat = {
         enable = true;
@@ -224,7 +232,6 @@ let
       networking.firewall.extraStopCommands = loopbackDnatStopRules guestAddress (
         resolvePorts spec ctx.features
       );
-      boot.kernel.sysctl."net.ipv4.conf.all.route_localnet" = 1;
 
       # Opt-in LAN exposure: nspawn's --port= already DNATs traffic arriving on
       # a routed interface, but the host INPUT chain drops it unless the port is
