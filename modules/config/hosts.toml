@@ -41,6 +41,8 @@ sensors = [
 ]
 
 [kamui.features.microvm.sandbox]
+resources.vcpu = 8
+resources.ram = 16
 # [host, guest] share tuples.
 shares = [
   ["/home/borhane/.config/nixos", "/host/nixos"],
