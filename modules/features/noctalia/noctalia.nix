@@ -16,6 +16,7 @@
       lib,
       config,
       hardware,
+      pkgs,
       ...
     }:
     let
@@ -98,6 +99,7 @@
       imports = [
         inputs.noctalia.homeModules.default
       ];
+      home.packages = [ pkgs.luciole ];
 
       programs.noctalia = {
         enable = true;

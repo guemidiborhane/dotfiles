@@ -20,7 +20,7 @@ local M = {
     file_manager = {
       key = "E",
       main = "popup:yazi ~",
-      alt = "app:thunar",
+      alt = "app:luciole",
     }
   },
 

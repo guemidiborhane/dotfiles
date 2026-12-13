@@ -153,6 +153,7 @@ local floating_windows = {
   { class = "nz.co.mega." },
   { class = "TeamViewer" },
   { class = "dev.noctalia.Noctalia" },
+  { class = "dev.noctalia.luciole" },
   { class = "io.missioncenter.MissionCenter" },
 
   { title = "Virtual Machine Manager" },

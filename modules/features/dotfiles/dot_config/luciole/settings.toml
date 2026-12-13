@@ -1,0 +1,9 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+always_show_tab_bar = false
+corner_radius_scale = 0.0
+reduce_animations = true
+sidebar_tree = true
+view_mode = "grid"
