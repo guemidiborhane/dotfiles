@@ -4,7 +4,7 @@ require("git"):setup({
 require("zoxide"):setup({ update_db = true })
 
 require("starship"):setup({})
-require("full-border"):setup({ type = ui.Border.PLAIN })
+require("full-border"):setup({ set = "plain" })
 Status:children_add(function(self)
   local h = self._current.hovered
   if h and h.link_to then

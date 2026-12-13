@@ -1,29 +1,29 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "bb758e2f"
+rev = "bebf7132"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[plugin.deps]]
 use = "boydaihungst/gvfs"
-rev = "c5a0bb92"
-hash = "480fde69fef0bcaeb2c21a726f94412c"
+rev = "c92953ca"
+hash = "d1e8d33ed36d339d5588f036dc3a9204"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "bb758e2f"
-hash = "7b625412411be411153886894d9acaf"
+rev = "bebf7132"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "Rolv-Apneseth/starship"
-rev = "159eaba5"
-hash = "7de446280b1ba8c49ffd86dbc24bbbe6"
+rev = "ea92cf49"
+hash = "9776f378459072b6c2875eae5addc49d"
 
 [[plugin.deps]]
 use = "KKV9/compress"
-rev = "e60e122e"
-hash = "fbaf0adc8efc59555b748d36aab62d40"
+rev = "80e5268e"
+hash = "868db729374b97871bc30b96d0e9061f"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:dracula"
-rev = "4770a346"
-hash = "20624fcdfcf7e4e912de05e348065e5e"
+rev = "38c08d8e"
+hash = "4879c0dfb12f728c92c09e8749728f6f"

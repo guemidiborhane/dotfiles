@@ -189,7 +189,6 @@ _: {
           ];
           spaces = {
             "Personal" = {
-              id = "ad97a477-95a8-4504-9eef-0d27cf8ce6b4";
               icon = "🏠";
               theme = {
                 type = "gradient";

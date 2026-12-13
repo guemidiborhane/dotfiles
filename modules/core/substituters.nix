@@ -33,6 +33,10 @@
           extra-substituters = urls;
           extra-trusted-substituters = urls;
           extra-trusted-public-keys = keys;
+          trusted-users = [
+            "root"
+            "@wheel"
+          ];
         };
       };
   };
