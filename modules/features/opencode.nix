@@ -8,12 +8,18 @@
         ".config/opencode"
         ".local/share/opencode"
         ".local/state/opencode"
+        ".local/share/opentunnel"
       ];
       programs.opencode = {
         enable = user.features.ai.opencode or false;
         cli = {
-          keybinds.leader = "alt+b";
+          keybinds.leader = "ctrl+b";
           theme.name = "dracula";
+          session = {
+            sidebar = "hide";
+            thinking = "show";
+            verbosity = "medium";
+          };
         };
       };
     };
