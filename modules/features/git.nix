@@ -1,7 +1,17 @@
 { self, ... }:
 {
   flake.modules.homeManager.git =
-    { pkgs, user, ... }:
+    {
+      pkgs,
+      lib,
+      user,
+      host,
+      ...
+    }:
+    let
+      # The sandbox VM has no signing key: commits are reviewed and signed on the host (see `resign`).
+      canSign = host.type != "vm";
+    in
     {
       imports = with self.modules.homeManager; [
         lazygit
@@ -18,10 +28,10 @@
         settings = {
           user = {
             inherit (user) email name;
-            signingkey = user.signingKey;
-          };
-          commit.gpgsign = true;
-          gpg.format = "ssh";
+          }
+          // lib.optionalAttrs canSign { signingkey = user.signingKey; };
+          commit.gpgsign = canSign;
+          gpg = lib.optionalAttrs canSign { format = "ssh"; };
           init.defaultBranch = "master";
           color.ui = true;
           core = {
@@ -37,6 +47,8 @@
           alias = {
             st = "status -sb";
             lg = "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --";
+            # Sign every commit since the upstream (or the given base), keeping the original dates (committer date is set to the author date, since the rebase resets it before we can read it).
+            resign = "!f() { u='@{u}'; git rebase -f --exec 'GIT_COMMITTER_DATE=\"$(git log -1 --format=%aI)\" git commit --amend --no-edit -S' \"\${1:-\$u}\"; }; f";
             edit = "!git ls-files | fzf-tmux -p --reverse --preview 'bat -p --color=always {}'| xargs -r nvim";
           };
         };
