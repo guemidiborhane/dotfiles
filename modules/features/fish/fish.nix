@@ -52,6 +52,7 @@ _: {
           pp = "fish -P";
           hr = "hyprctl reload";
           watch = "watch -d -n 10";
+          uu = "dex yay && nvim --headless \"+Lazy! sync\" +qa";
         };
       };
 
