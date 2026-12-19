@@ -24,10 +24,12 @@ vpn_status = "both"
 
 [widget.network_rx]
 display = "text"
+visualization = "graph"
 show_label = false
 
 [widget.network_tx]
 display = "text"
+visualization = "graph"
 show_label = false
 
 [widget.power_profile]
