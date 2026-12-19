@@ -1,0 +1,105 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "preset": "omniroute",
+  "presets": {
+    "omniroute": {
+      "orchestrator": {
+        "model": "omniroute/cc/claude-opus-5-5",
+        "variant": "medium",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "omniroute/cc/claude-opus-5-5",
+        "variant": "high",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "omniroute/opencode-go/gpt-6-luna",
+        "variant": "low",
+        "skills": []
+      },
+      "designer": {
+        "model": "omniroute/cc/claude-sonnet-5-5",
+        "variant": "medium",
+        "skills": []
+      },
+      "fixer": {
+        "model": "omniroute/opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "observer": {
+        "model": "omniroute/opencode-go/mimo-v2.6-pro",
+        "skills": []
+      }
+    },
+    "omniroute-auto": {
+      "orchestrator": {
+        "model": "omniroute/auto/pro-coding",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "omniroute/auto/pro-reasoning",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "omniroute/auto/best-fast",
+        "skills": []
+      },
+      "designer": {
+        "model": "omniroute/auto/best-coding",
+        "skills": []
+      },
+      "fixer": {
+        "model": "omniroute/auto/best-coding-fast",
+        "skills": []
+      },
+      "observer": {
+        "model": "omniroute/auto/best-vision",
+        "skills": []
+      }
+    },
+    "opencode-go": {
+      "orchestrator": {
+        "model": "opencode-go/minimax-m3",
+        "variant": "thinking",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "opencode-go/gpt-6-luna",
+        "variant": "xhigh",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "designer": {
+        "model": "opencode-go/glm-5.3",
+        "skills": []
+      },
+      "fixer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "observer": {
+        "model": "opencode-go/mimo-v2.6-pro",
+        "skills": []
+      }
+    }
+  }
+}

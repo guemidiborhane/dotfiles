@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "@dietrichgebert/ponytail",
+    {
+      "package": "@omniroute/opencode-plugin-v2@0.1.1",
+      "options": {
+        "providerId": "omniroute",
+        "baseURL": "http://127.0.0.1:20128"
+      }
+    },
+    "oh-my-opencode-slim"
+  ],
+  "lsp": true
+}
