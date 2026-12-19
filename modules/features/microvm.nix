@@ -93,6 +93,26 @@
       in
       vmRefErrors ++ shareErrors
     )
+    # The guest hypervisor must be one microvm.nix supports.
+    (
+      { features, ... }:
+      let
+        valid = [
+          "qemu"
+          "cloud-hypervisor"
+          "firecracker"
+          "crosvm"
+          "kvmtool"
+          "stratovirt"
+          "alioth"
+          "vfkit"
+        ];
+        hypervisor = features.hypervisor or "qemu";
+      in
+      lib.optional (!(builtins.elem hypervisor valid)) (
+        "features.hypervisor must be one of [ ${lib.concatStringsSep ", " valid} ] (got \"${toString hypervisor}\")."
+      )
+    )
   ];
 
   flake.modules.nixos.microvm =

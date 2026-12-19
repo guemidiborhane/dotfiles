@@ -48,3 +48,4 @@ kanata = true
 [vm]
 adguard = false
 swap = "none"
+hypervisor = "qemu"

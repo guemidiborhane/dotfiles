@@ -8,6 +8,7 @@
         pkgs,
         host,
         users,
+        features,
         ...
       }:
       {
@@ -69,7 +70,7 @@
           # modules/features/microvm.nix, where the host's
           # `features.microvm.<vmName>.shares` is in scope.
 
-          hypervisor = "crosvm";
+          hypervisor = features.hypervisor;
         };
       };
 
