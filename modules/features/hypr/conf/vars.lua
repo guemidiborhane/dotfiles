@@ -29,6 +29,7 @@ local M = {
     { class = "org.telegram.desktop" },
     { class = "signal" },
     { class = "legcord" },
+    { class = "zapfast" },
   }
 }
 

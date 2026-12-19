@@ -34,6 +34,7 @@ _: {
           stable.qgis
           teamviewer
           telegram-desktop
+          zapfast
           thunderbird
           tor-browser
           imv
