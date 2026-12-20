@@ -31,7 +31,7 @@
   "nvim-ansible": { "branch": "main", "commit": "8bd3df762669ea31bc81d66f1afb1420cbaa939b" },
   "nvim-lint": { "branch": "master", "commit": "232133d6aac0863e839abd81260c37da4c03f051" },
   "nvim-lspconfig": { "branch": "master", "commit": "6658acf2ccc5234cc779207df69e0c82abb6b5f4" },
-  "nvim-treesitter": { "branch": "main", "commit": "f06404ea8171441169e7007c9d2729942e864db3" },
+  "nvim-treesitter": { "branch": "main", "commit": "ac130d8d0b6bbcd7e1bb77c350790739557b224b" },
   "nvim-treesitter-textobjects": { "branch": "main", "commit": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187" },
   "nvim-ts-autotag": { "branch": "main", "commit": "dbecc3dacf47cfb6a68c444fc2243034986a61ee" },
   "persistence.nvim": { "branch": "main", "commit": "b20b2a7887bd39c1a356980b45e03250f3dce49c" },
