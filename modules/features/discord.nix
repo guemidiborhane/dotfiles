@@ -10,17 +10,12 @@ _: {
 
       programs.nixcord = {
         enable = true;
-        discord.enable = false;
-        legcord = {
+        goofcord = {
           enable = true;
-          equicord.enable = true;
+          clientMod = "equicord";
 
           settings = {
-            channel = "stable";
-            tray = "dynamic";
             minimizeToTray = true;
-            mods = [ "equicord" ];
-            doneSetup = true;
           };
         };
         config = {
