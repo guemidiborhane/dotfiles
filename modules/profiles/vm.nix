@@ -57,7 +57,7 @@
           # Enable writable nix store overlay so nix-daemon works.
           # This is required for home-manager activation.
           #
-          # Backed by tmpfs (the default) so the overlay's upper layer is
+          # Lives on the ephemeral `/` (below) so the overlay's upper layer is
           # ephemeral: overlayfs whiteouts from large rebuilds vanish on
           # reboot instead of persisting on a disk image and masking store
           # paths the next boot needs (which made the VM unbootable). We
@@ -71,6 +71,19 @@
           # `features.microvm.<vmName>.shares` is in scope.
 
           hypervisor = features.hypervisor;
+
+          # Disk-backed `/` instead of the default tmpfs (capped at 50% of
+          # RAM). Sparse, so it only uses host disk as it fills.
+          volumes = [
+            {
+              image = "root.img";
+              mountPoint = "/";
+              size = 64 * 1024;
+            }
+          ];
+          # Recreate it every start to keep `/` ephemeral like the tmpfs was
+          # (impermanence and the store overlay above rely on that).
+          preStart = "rm -f root.img";
         };
       };
 

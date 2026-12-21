@@ -47,6 +47,7 @@ in
       pkgs,
       lib,
       users,
+      hardware,
       ...
     }:
     {
@@ -71,6 +72,8 @@ in
           ++ (user.extraGroups or [ ]);
           shell = lib.mkIf ((user.shell or null) != null && user.shell != "") pkgs.unstable.${user.shell};
           homeMode = "0700";
+          # VMs are headless; keep user services running without a login.
+          linger = hardware.isMicroVM;
           openssh.authorizedKeys.keys = user.authorizedKeys or [ ];
         }
       );
