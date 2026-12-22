@@ -4,6 +4,7 @@ _: {
       enable = true;
       settings = {
         quitOnTopLevelReturn = true;
+        disableStartupPopups = true;
         git = {
           autoFetch = false;
           autoRefresh = true;
