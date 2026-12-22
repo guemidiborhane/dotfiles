@@ -14,7 +14,10 @@
         "model": "omniroute/cc/claude-opus-5-5",
         "variant": "high",
         "skills": [
-          "simplify"
+          "simplify",
+          "ponytail-review",
+          "thermo-nuclear-code-quality-review",
+          "improve-codebase-architecture"
         ]
       },
       "explorer": {
